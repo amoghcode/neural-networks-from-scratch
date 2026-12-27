@@ -1,3 +1,6 @@
+import math
+
+
 class Neuron:
     #give each neuron values of w and b
     #z = wx + b
@@ -7,6 +10,8 @@ class Neuron:
         self.b = b
 
     def forward(self,x):
-        return (self.w)*x + self.b
+        z = (self.w)*x + self.b
+        a = ((math.exp(z)) - 1)/((math.exp(z)) + 1)
+        return a
 
     
